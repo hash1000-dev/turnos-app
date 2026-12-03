@@ -1,0 +1,29 @@
+### Health
+GET http://localhost:3000/health
+
+### Listar services
+GET http://localhost:3000/api/services
+
+### Crear service
+POST http://localhost:3000/api/services
+Content-Type: application/json
+
+{
+    "name": "Corte de Pelo",
+    "duration_min": 30,
+    "price": 5000
+}
+
+### Obtener uno
+GET http://localhost:3000/api/services/1
+Content-Type: application/json
+
+{
+    "name": "Corte premium",
+    "duration_min": 45,
+    "price": 7000,
+    "active": 1
+}
+
+### Borrar
+DELETE http://localhost:3000/api/services/1

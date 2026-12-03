@@ -1,0 +1,40 @@
+import { Router } from 'express';
+import * as q from '../db/queries.js';
+
+const router = Router();
+
+router.get('/', async (req, res, next) => {
+    res.json(await q.listServices());
+});
+
+router.get('/:id', async (req, res, next) => {
+    const service = await q.getService(Number(req.params.id));
+
+    if (!service) return res.status(404).json({ error: 'No existe' });
+    res.json(service);
+});
+
+router.post('/', async (req, res, next) => {
+    const { name, duration_min, price } = req.body;
+
+    if (!name || !duration_min || !price) {
+        return res.status(400).json({ error: 'Faltan campos' });
+    }
+    res.status(201).json(await q.createService({ name, duration_min, price }));
+});
+
+router.put('/:id', async (req, res, next) => {
+    const { name, duration_min, price, active = 1 } = req.body;
+    const updated = await q.updateService(Number(req.params.id), {
+        name, duration_min, price, active,
+    });
+    if (!updated) return res.status(404).json({ error: 'No existe' });
+    res.json(updated);
+});
+
+router.delete('/:id', async (req, res, next) => {
+    await q.deleteService(Number(req.params.id));
+    res.status(204).end();
+});
+
+export default router;
