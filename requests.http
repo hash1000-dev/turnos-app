@@ -26,4 +26,22 @@ Content-Type: application/json
 }
 
 ### Borrar
-DELETE http://localhost:3000/api/services/1
+DELETE http://localhost:3000/api/services/6
+
+### Registrar usuario
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+    "email": "cliente@test.com",
+    "password": "password123"
+}
+
+### Login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "cliente@test.com",
+    "password": "password123"
+}
