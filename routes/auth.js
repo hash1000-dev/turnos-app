@@ -37,7 +37,7 @@ router.post('/login', async (req, res) => {
     res.json({ message: 'Login existoso', user: req.session.user });
 });
         // LOGOUT
-router.post('logout', (req, res) => {
+router.post('/logout', (req, res) => {
     req.session.destroy();
     res.json({ message: 'Sesión cerrada' });
 });

@@ -26,7 +26,7 @@ Content-Type: application/json
 }
 
 ### Borrar
-DELETE http://localhost:3000/api/services/6
+DELETE http://localhost:3000/api/services/9
 
 ### Registrar usuario
 POST http://localhost:3000/api/auth/register

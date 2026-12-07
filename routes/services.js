@@ -15,32 +15,14 @@ router.get('/:id', async (req, res) => {
     res.json(service);
 });
 
-// router.post('/', requireAdmin, async (req, res) => {
-//     const { name, duration_min, price } = req.body;
-
-//     if (!name || !duration_min || !price) {
-//         return res.status(400).json({ error: 'Faltan campos' });
-//     }
-//     res.status(201).json(await q.createService({ name, duration_min, price }));
-// });
-
 router.post('/', requireAdmin, async (req, res) => {
-    console.log("Entrando a la ruta POST de services");
-    console.log("Datos recibidos:", req.body);
-    
-    try {
-        const { name, duration_min, price } = req.body;
+    const { name, duration_min, price } = req.body;
 
-        if (!name || !duration_min || !price) {
-            return res.status(400).json({ error: 'Faltan campos' });
-        }
-
-        res.status(201).json(await q.createService({ name, duration_min, price }));
-    } catch (err) {
-        console.error("Error en POST:", err);
-
-        res.status(500).json({ error: err.message });
+    if (!name || !duration_min || !price) {
+        return res.status(400).json({ error: 'Faltan campos' });
     }
+
+    res.status(201).json(await q.createService({ name, duration_min, price }));
 });
 
 router.put('/:id', requireAdmin, async (req, res) => {
