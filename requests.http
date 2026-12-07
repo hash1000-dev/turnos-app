@@ -1,6 +1,8 @@
 ### Health
 GET http://localhost:3000/health
 
+### Servicios -----------------------
+
 ### Listar services
 GET http://localhost:3000/api/services
 
@@ -26,7 +28,9 @@ Content-Type: application/json
 }
 
 ### Borrar
-DELETE http://localhost:3000/api/services/9
+DELETE http://localhost:3000/api/services/9 
+
+### Login -----------------------
 
 ### Registrar usuario
 POST http://localhost:3000/api/auth/register
@@ -45,3 +49,18 @@ Content-Type: application/json
     "email": "cliente@test.com",
     "password": "password123"
 }
+
+### Turnos -----------------------
+
+### Crear turno
+POST http://localhost:3000/api/bookings
+Content-Type: application/json
+
+{
+    "service_id": 3,
+    "starts_at": "2026-06-20T15:30:00Z"
+}
+
+### Listar turnos
+GET http://localhost:3000/api/bookings
+Content-Type: application/json

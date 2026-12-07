@@ -4,6 +4,7 @@ import servicesRouter from './routes/services.js';
 import { notFound, errorHandler } from './middlewares/errors.js';
 import session from 'express-session';
 import authRouter from './routes/auth.js';
+import bookingsRouter from './routes/bookings.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -25,6 +26,7 @@ app.use(session({
 app.get('/health', (req, res) => res.json({ ok: true }));
 app.use('/api/auth', authRouter);
 app.use('/api/services', servicesRouter);
+app.use('/api/bookings', bookingsRouter);
 
 app.use(notFound);
 app.use(errorHandler);
