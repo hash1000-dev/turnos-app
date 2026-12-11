@@ -108,7 +108,7 @@ async function loadBookings() {
     const date = new Date(b.starts_at).toLocaleString('es-AR');
 
     // Si el backend me manda el mail del cliente (porque estoy logueado como Admin), entonces lo muestro
-    const clientInfo = b.client_email ? `<br><small>Cliente: ${b.cliente_email}</small>` : '';
+    const clientInfo = b.client_email ? `<br><small>Cliente: ${b.client_email}</small>` : '';
 
     list.innerHTML += `
         <li>
