@@ -1,0 +1,98 @@
+/* Reseteo básico */
+* {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Utilidad para ocultar cosas */
+.hidden {
+    display: none !important;
+}
+
+/* Cabecera */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+h1, h2 { color: #111; }
+
+/* Formularios */
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+button:hover { background: #1d4ed8; }
+
+button.danger {
+    background: #dc2626;
+    width: auto;
+    padding: 8px 15px;
+    margin: 0;
+}
+button.danger:hover { background: #b91c1c; }
+
+.toggle-text {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px
+}
+.toggle-text a { 
+    color: #2563eb; 
+    text-decoration: none;
+}
+
+/* Listas y tarjetas */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.user-info {
+    font-size: 14px;
+    color: #666;
+    margin-right: 15px;
+}

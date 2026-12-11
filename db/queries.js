@@ -70,6 +70,7 @@ export async function createBooking({ user_id, service_id, starts_at }) {
     return rows[0];
 }
 
+// Listar turnos
 export async function listBookings(user_id = null) {
     let query = `
         SELECT b.id, b.starts_at,

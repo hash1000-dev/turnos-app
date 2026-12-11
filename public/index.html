@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="container">
+        <!-- CABECERA -->
+        <header class="header">
+            <h1>Turnos App</h1>
+            <div id="auth-status">
+                <span id="user-info" class="user-info">No logueado</span>
+                <button id="logout-btn" class="danger hidden">Cerrar sesión</button>
+            </div>
+        </header>
+
+        <!-- SECCIÓN LOGIN -->
+        <section id="auth-section">
+            <h2>Iniciar sesión</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button type="submit">Entrar</button>
+            </form>
+            <p class="toggle-text">¿No tenés cuenta? <a href="#" id="show-register">Registrate acá</a></p>
+        </section>
+
+        <!-- SECCIÓN REGISTRO (Oculta por defecto) -->
+        <section id="register-section" class="hidden">
+            <h2>Crear cuenta</h2>
+            <form id="register-form">
+                <input type="email" id="register-email" placeholder="Email" required>
+                <input type="password" id="register-password" placeholder="Contraseña (mín. 6)" required minlength="6">
+                <button type="submit">Registrarse</button>
+            </form>
+            <p class="toggle-next">¿Ya tenés cuenta? <a href="#" id="show-login">Inicía sesión</a></p>
+        </section>
+
+        <!-- SECCIÓN PRINCIPAL (Oculta hasta loguearse) -->
+        <main id="main-section" class="hidden">
+            <h2>Servicios disponibles</h2>
+            <ul id="services-list"></ul>
+
+            <div id="booking-section">
+                <h2>Reservar turno</h2>
+                <form id="booking-form">
+                    <select id="booking-service" required>
+                        <option value="">Seleccioná un servicio...</option>
+                    </select>
+                    <input type="datetime-local" id="booking-date" required>
+                    <button type="submit">Reservar Turno</button>
+                </form>
+            </div>
+
+            <h2 id="bookings-title">Mis Turnos</h2>
+            <ul id="bookings-list"></ul>
+        </main>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
