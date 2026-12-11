@@ -18,6 +18,7 @@ const logoutBtn = document.getElementById('logout-btn');
 async function apiFetch(endpoint, options = {}) {
     const res = await  fetch(`/api${endpoint}`, {
         ...options,
+        credentials: 'include', // <--- Esto es para que JS envíe cookies en las peticiones. En producción (con HTTPS) es obligatorio.
         headers: {
             'Content-Type': 'application/json',
             ...options.headers
