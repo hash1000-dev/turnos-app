@@ -46,8 +46,8 @@ POST http://localhost:3000/api/auth/login
 Content-Type: application/json
 
 {
-    "email": "cliente@test.com",
-    "password": "password123"
+    "email": "cliente2@test.com",
+    "password": "password1234"
 }
 
 ### Turnos -----------------------
@@ -58,7 +58,7 @@ Content-Type: application/json
 
 {
     "service_id": 3,
-    "starts_at": "2026-06-20T15:30:00Z"
+    "starts_at": "2027-01-20T15:30:00Z"
 }
 
 ### Listar turnos

@@ -40,7 +40,7 @@ export async function deleteService(id) {
 // Usuarios
 
 export async function createUser({ email, password_hash, role = 'client' }) {
-    const { rows } = await pool.query('INSERT INTO users (email, password_hash, role) VALUES ($1, $2, $3)', [email, password_hash, role]);
+    const { rows } = await pool.query('INSERT INTO users (email, password_hash, role) VALUES ($1, $2, $3) RETURNING id, email, role', [email, password_hash, role]);
     return rows[0];
 }
 

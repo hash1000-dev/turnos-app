@@ -178,7 +178,7 @@ document.getElementById('register-form').addEventListener('submit', async (e) =>
 // Formulario de RESERVA
 document.getElementById('booking-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const service_id = parseInt(document.getElementById('booking-srvice').value);
+    const service_id = parseInt(document.getElementById('booking-service').value);
     const dateInput = document.getElementById('booking-date').value;
 
     if (!service_id || !dateInput) {
